@@ -1,4 +1,4 @@
-// Small read-only tag chips for displaying project categories.
+// Small read-only monospace tag chips for displaying project categories.
 import type { Tag } from "@/lib/sanity";
 
 interface TagChipsProps {
@@ -20,7 +20,7 @@ export function TagChips({ tags, className = "" }: TagChipsProps) {
       {validTags.map((tag) => (
         <li
           key={tag._id}
-          className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-medium text-muted"
+          className="rounded-full border border-border bg-background/60 px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-tight text-muted"
         >
           {tag.title}
         </li>

@@ -1,4 +1,4 @@
-// Global top bar with logo, navigation links, Download Resume CTA, and mobile menu.
+// Sticky translucent top bar with logo, active links, ghost-pill Download Resume CTA, and mobile menu.
 "use client";
 
 import Link from "next/link";
@@ -42,7 +42,7 @@ export function Navbar({ name, resumeUrl }: NavbarProps) {
   }, [menuOpen]);
 
   return (
-    <header className="border-b border-border bg-background">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="container-page flex h-16 items-center justify-between gap-3 md:grid md:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
@@ -65,7 +65,7 @@ export function Navbar({ name, resumeUrl }: NavbarProps) {
                 aria-current={active ? "page" : undefined}
                 className={`text-sm font-medium transition-colors ${
                   active
-                    ? "text-accent underline decoration-2 underline-offset-8"
+                    ? "text-foreground underline decoration-accent decoration-2 underline-offset-8"
                     : "text-muted hover:text-foreground"
                 }`}
               >
@@ -81,9 +81,12 @@ export function Navbar({ name, resumeUrl }: NavbarProps) {
               href={safeResumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center whitespace-nowrap rounded-md bg-accent px-2.5 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent-hover sm:px-3.5 sm:py-2 sm:text-sm"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-surface/60 px-3.5 py-1.5 text-xs font-medium text-foreground shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] transition-colors hover:border-accent/50 hover:bg-surface hover:text-accent sm:px-4 sm:text-sm"
             >
-              Download Resume
+              <span>Download Resume</span>
+              <span aria-hidden="true" className="font-mono text-xs text-muted">
+                ↗
+              </span>
             </a>
           ) : null}
 
@@ -93,7 +96,7 @@ export function Navbar({ name, resumeUrl }: NavbarProps) {
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-surface md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface/60 text-foreground transition-colors hover:border-accent/40 hover:bg-surface md:hidden"
           >
             {menuOpen ? (
               <svg
@@ -103,7 +106,7 @@ export function Navbar({ name, resumeUrl }: NavbarProps) {
                 strokeWidth={2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="h-5 w-5"
+                className="h-4 w-4"
                 aria-hidden="true"
               >
                 <path d="M18 6 6 18" />
@@ -117,7 +120,7 @@ export function Navbar({ name, resumeUrl }: NavbarProps) {
                 strokeWidth={2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="h-5 w-5"
+                className="h-4 w-4"
                 aria-hidden="true"
               >
                 <path d="M4 6h16" />
@@ -133,7 +136,7 @@ export function Navbar({ name, resumeUrl }: NavbarProps) {
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
-          className="border-t border-border bg-background md:hidden"
+          className="border-t border-border bg-background/95 backdrop-blur-md md:hidden"
         >
           <div className="container-page flex flex-col py-2">
             {NAV_LINKS.map((link) => {
@@ -146,7 +149,7 @@ export function Navbar({ name, resumeUrl }: NavbarProps) {
                   aria-current={active ? "page" : undefined}
                   className={`py-2.5 text-sm font-medium transition-colors ${
                     active
-                      ? "text-accent underline decoration-2 underline-offset-4"
+                      ? "text-accent underline decoration-accent/80 decoration-2 underline-offset-4"
                       : "text-muted hover:text-foreground"
                   }`}
                 >

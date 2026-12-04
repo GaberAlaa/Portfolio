@@ -1,9 +1,10 @@
-// Projects page displaying the featured slider, tag checkboxes, and newest-first card grid.
+// Projects page displaying the gradient-overlay featured slider, custom tag checkboxes, and newest-first card grid.
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ProjectFilter } from "@/components/ProjectFilter";
 import { Slider } from "@/components/Slider";
+import { formatDate } from "@/lib/formatDate";
 import {
   FEATURED_PROJECTS_QUERY,
   PROJECTS_QUERY,
@@ -38,7 +39,7 @@ export default async function ProjectsPage() {
   const safeTags = (tags ?? []).filter((t) => Boolean(t?._id && t?.title));
 
   return (
-    <div className="container-page py-12 sm:py-16">
+    <div className="container-page animate-fade-in py-12 sm:py-16">
       <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
         Projects
       </h1>
@@ -59,14 +60,15 @@ export default async function ProjectsPage() {
                 project.thumbnail?.alt?.trim() ||
                 project.title ||
                 "Featured project";
+              const formattedDate = formatDate(project.date);
 
               return (
                 <Link
                   key={project._id}
                   href={`/projects/${project.slug}`}
-                  className="group block overflow-hidden rounded-xl border border-border bg-background transition-colors hover:border-accent/60"
+                  className="group relative block overflow-hidden rounded-2xl border border-border bg-surface shadow-xl shadow-black/35 transition-colors hover:border-accent/45"
                 >
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface sm:aspect-[21/9]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-background sm:aspect-[21/9]">
                     {hasThumbnail && project.thumbnail ? (
                       <Image
                         src={urlFor(project.thumbnail)
@@ -77,26 +79,37 @@ export default async function ProjectsPage() {
                         alt={alt}
                         fill
                         sizes="(max-width: 1024px) 100vw, 976px"
-                        className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         placeholder={lqip ? "blur" : "empty"}
                         blurDataURL={lqip}
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center text-sm text-muted">
+                      <div className="flex h-full w-full items-center justify-center font-mono text-sm text-subtle">
                         No preview image
                       </div>
                     )}
+
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050914]/95 via-[#050914]/45 to-transparent"
+                    />
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 border-t border-border px-5 py-4">
-                    <h3 className="text-lg font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent">
-                      {project.title || "Untitled project"}
-                    </h3>
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-5 pb-4 pt-12 sm:px-7 sm:pb-6">
+                    <div className="min-w-0">
+                      <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-accent">
+                        Featured{formattedDate ? ` · ${formattedDate}` : ""}
+                      </p>
+                      <h3 className="mt-1 truncate text-lg font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-2xl">
+                        {project.title || "Untitled project"}
+                      </h3>
+                    </div>
+
                     <span
                       aria-hidden="true"
-                      className="shrink-0 text-sm text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-background/70 px-3 py-1 font-mono text-xs text-foreground backdrop-blur-md transition-all group-hover:translate-x-0.5 group-hover:border-accent/50 group-hover:text-accent"
                     >
-                      →
+                      View →
                     </span>
                   </div>
                 </Link>
@@ -108,7 +121,7 @@ export default async function ProjectsPage() {
 
       <section
         aria-labelledby="all-projects-heading"
-        className={safeFeatured.length > 0 ? "mt-12" : "mt-8"}
+        className={safeFeatured.length > 0 ? "mt-14" : "mt-8"}
       >
         <h2
           id="all-projects-heading"

@@ -1,4 +1,4 @@
-// Reusable Embla carousel slider with arrows, dots, and keyboard navigation (no auto-play).
+// Reusable Embla carousel slider with frosted-dark arrows, dots, and keyboard navigation (no auto-play).
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
@@ -67,91 +67,95 @@ export function Slider({
       onKeyDown={showControls ? handleKeyDown : undefined}
       className={`relative ${className}`}
     >
-      <div ref={emblaRef} className="overflow-hidden">
-        <div className="flex">
-          {slides.map((slide, index) => (
-            <div
-              key={index}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`Slide ${index + 1} of ${slides.length}`}
-              className={`min-w-0 flex-[0_0_100%] ${slideClassName}`}
-            >
-              {slide}
-            </div>
-          ))}
+      <div className="relative">
+        <div ref={emblaRef} className="overflow-hidden">
+          <div className="flex">
+            {slides.map((slide, index) => (
+              <div
+                key={index}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`Slide ${index + 1} of ${slides.length}`}
+                className={`min-w-0 flex-[0_0_100%] ${slideClassName}`}
+              >
+                {slide}
+              </div>
+            ))}
+          </div>
         </div>
+
+        {showControls ? (
+          <>
+            <button
+              type="button"
+              onClick={() => emblaApi?.scrollPrev()}
+              disabled={!canScrollPrev}
+              aria-label="Previous slide"
+              className="absolute left-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-background/75 text-foreground shadow-lg shadow-black/30 backdrop-blur-md transition-colors hover:border-accent/50 hover:bg-surface hover:text-accent disabled:cursor-not-allowed disabled:opacity-30"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+                aria-hidden="true"
+              >
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => emblaApi?.scrollNext()}
+              disabled={!canScrollNext}
+              aria-label="Next slide"
+              className="absolute right-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-background/75 text-foreground shadow-lg shadow-black/30 backdrop-blur-md transition-colors hover:border-accent/50 hover:bg-surface hover:text-accent disabled:cursor-not-allowed disabled:opacity-30"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </>
+        ) : null}
       </div>
 
       {showControls ? (
-        <>
-          <button
-            type="button"
-            onClick={() => emblaApi?.scrollPrev()}
-            disabled={!canScrollPrev}
-            aria-label="Previous slide"
-            className="absolute left-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-sm transition-colors hover:bg-background disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-5 w-5"
-              aria-hidden="true"
-            >
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => emblaApi?.scrollNext()}
-            disabled={!canScrollNext}
-            aria-label="Next slide"
-            className="absolute right-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-sm transition-colors hover:bg-background disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-5 w-5"
-              aria-hidden="true"
-            >
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </button>
-
-          <div
-            className="mt-4 flex items-center justify-center gap-2"
-            role="tablist"
-            aria-label="Slide pagination"
-          >
-            {slides.map((_, index) => {
-              const active = index === selectedIndex;
-              return (
-                <button
-                  key={index}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  aria-label={`Go to slide ${index + 1}`}
-                  onClick={() => emblaApi?.scrollTo(index)}
-                  className={`h-2.5 rounded-full transition-all ${
-                    active
-                      ? "w-6 bg-accent"
-                      : "w-2.5 bg-border hover:bg-muted"
-                  }`}
-                />
-              );
-            })}
-          </div>
-        </>
+        <div
+          className="mt-4 flex items-center justify-center gap-2"
+          role="tablist"
+          aria-label="Slide pagination"
+        >
+          {slides.map((_, index) => {
+            const active = index === selectedIndex;
+            return (
+              <button
+                key={index}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`Go to slide ${index + 1}`}
+                onClick={() => emblaApi?.scrollTo(index)}
+                className={`h-2 rounded-full transition-all duration-200 ${
+                  active
+                    ? "w-6 bg-accent"
+                    : "w-2 bg-white/20 hover:bg-white/40"
+                }`}
+              />
+            );
+          })}
+        </div>
       ) : null}
     </div>
   );

@@ -1,4 +1,4 @@
-// Project detail page with full-width image slider, title, date, tags, and description.
+// Project detail page with framed showcase image slider, title, date, tags, and description.
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -76,9 +76,12 @@ export default async function ProjectDetailPage({
         : [];
 
   return (
-    <article className="pb-16">
+    <article className="container-page animate-fade-in py-10 sm:py-14">
       {galleryImages.length > 0 ? (
-        <section aria-label={`${title} images`} className="w-full">
+        <section
+          aria-label={`${title} images`}
+          className="rounded-2xl border border-border bg-surface p-2 shadow-2xl shadow-black/45 sm:p-3"
+        >
           <Slider label={`${title} gallery`}>
             {galleryImages.map((image, index) => {
               const lqip = image.asset?.metadata?.lqip;
@@ -91,14 +94,14 @@ export default async function ProjectDetailPage({
               return (
                 <div
                   key={image._key || index}
-                  className="relative h-[58vw] min-h-[240px] max-h-[640px] w-full bg-surface"
+                  className="relative aspect-[16/10] max-h-[580px] w-full overflow-hidden rounded-xl bg-[#050914]"
                 >
                   <Image
                     src={urlFor(image).width(1920).quality(85).url()}
                     alt={alt}
                     fill
                     priority={index === 0}
-                    sizes="100vw"
+                    sizes="(max-width: 1024px) 100vw, 976px"
                     className="object-contain"
                     placeholder={lqip ? "blur" : "empty"}
                     blurDataURL={lqip}
@@ -110,8 +113,8 @@ export default async function ProjectDetailPage({
         </section>
       ) : null}
 
-      <div className="container-page pt-10 sm:pt-12">
-        <header className="max-w-3xl">
+      <div className={galleryImages.length > 0 ? "pt-10 sm:pt-12" : ""}>
+        <header className="max-w-3xl border-b border-border/80 pb-7">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               {title}
@@ -119,7 +122,7 @@ export default async function ProjectDetailPage({
             {formattedDate ? (
               <time
                 dateTime={project.date}
-                className="shrink-0 text-sm font-medium text-muted"
+                className="shrink-0 font-mono text-sm font-medium text-subtle"
               >
                 {formattedDate}
               </time>

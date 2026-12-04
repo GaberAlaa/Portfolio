@@ -1,4 +1,4 @@
-// Client-side tag filter (OR logic) and responsive grid for project cards.
+// Client-side tag filter with custom-styled checkboxes (OR logic) and responsive card grid.
 "use client";
 
 import { useState } from "react";
@@ -38,14 +38,20 @@ export function ProjectFilter({ projects, tags }: ProjectFilterProps) {
       {validTags.length > 0 ? (
         <fieldset className="mt-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <legend className="text-sm font-medium text-foreground">
-              Filter by tag
-            </legend>
+            <div className="flex items-center gap-3">
+              <legend className="text-sm font-medium text-foreground">
+                Filter by tag
+              </legend>
+              <span className="font-mono text-xs text-subtle">
+                {filteredProjects.length} of {projects.length}
+              </span>
+            </div>
+
             {selectedTagIds.length > 0 ? (
               <button
                 type="button"
                 onClick={() => setSelectedTagIds([])}
-                className="text-xs font-medium text-accent hover:underline"
+                className="font-mono text-xs font-medium text-accent transition-colors hover:text-accent-hover hover:underline"
               >
                 Clear filters
               </button>
@@ -58,18 +64,40 @@ export function ProjectFilter({ projects, tags }: ProjectFilterProps) {
               return (
                 <label
                   key={tag._id}
-                  className={`inline-flex cursor-pointer select-none items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                  className={`inline-flex cursor-pointer select-none items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 focus-within:ring-offset-background ${
                     checked
-                      ? "border-accent bg-accent/10 text-accent"
-                      : "border-border bg-background text-foreground hover:bg-surface"
+                      ? "border-accent/50 bg-accent/12 text-foreground"
+                      : "border-border bg-surface text-muted hover:border-white/25 hover:bg-surface-hover hover:text-foreground"
                   }`}
                 >
                   <input
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleTag(tag._id)}
-                    className="h-4 w-4 rounded border-border accent-accent"
+                    className="sr-only"
                   />
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border transition-colors ${
+                      checked
+                        ? "border-accent bg-accent text-accent-foreground"
+                        : "border-white/25 bg-background/70"
+                    }`}
+                  >
+                    {checked ? (
+                      <svg
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2.2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-2.5 w-2.5"
+                      >
+                        <path d="M2.5 6.2 5 8.7 9.5 3.5" />
+                      </svg>
+                    ) : null}
+                  </span>
                   <span>{tag.title}</span>
                 </label>
               );
@@ -90,7 +118,7 @@ export function ProjectFilter({ projects, tags }: ProjectFilterProps) {
           ))}
         </div>
       ) : (
-        <div className="mt-8 rounded-xl border border-border bg-surface/50 px-6 py-12 text-center">
+        <div className="mt-8 rounded-2xl border border-border bg-surface/60 px-6 py-12 text-center">
           <p className="text-base font-medium text-foreground">
             {projects.length === 0
               ? "No projects have been published yet."
@@ -100,7 +128,7 @@ export function ProjectFilter({ projects, tags }: ProjectFilterProps) {
             <button
               type="button"
               onClick={() => setSelectedTagIds([])}
-              className="mt-4 inline-flex items-center rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface"
+              className="mt-4 inline-flex items-center rounded-full border border-border bg-background/80 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent/50 hover:bg-surface"
             >
               Clear filters
             </button>

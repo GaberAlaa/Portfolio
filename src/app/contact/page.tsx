@@ -1,4 +1,4 @@
-// Contact page displaying the four direct links from Site Settings.
+// Contact page displaying the four direct links inside an elevated dark card.
 import type { Metadata } from "next";
 import {
   sanityFetch,
@@ -67,7 +67,7 @@ export default async function ContactPage() {
   }
 
   return (
-    <section className="container-page py-12 sm:py-16">
+    <section className="container-page animate-fade-in py-12 sm:py-16">
       <div className="max-w-2xl">
         <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Contact me
@@ -77,26 +77,26 @@ export default async function ContactPage() {
         </p>
 
         {links.length > 0 ? (
-          <ul className="mt-8 divide-y divide-border rounded-xl border border-border bg-background">
+          <ul className="mt-8 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)]">
             {links.map((item) => (
               <li key={item.label}>
                 <a
                   href={item.href}
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noopener noreferrer" : undefined}
-                  className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-surface"
+                  className="group flex items-center justify-between gap-4 px-5 py-4.5 transition-colors hover:bg-surface-hover sm:px-6"
                 >
                   <div className="min-w-0">
-                    <div className="text-xs font-medium uppercase tracking-wide text-muted">
+                    <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-subtle">
                       {item.label}
                     </div>
-                    <div className="mt-0.5 truncate text-base font-medium text-accent group-hover:underline">
+                    <div className="mt-1 truncate text-base font-medium text-foreground transition-colors group-hover:text-accent">
                       {item.value}
                     </div>
                   </div>
                   <span
                     aria-hidden="true"
-                    className="shrink-0 text-sm text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                    className="shrink-0 font-mono text-sm text-subtle transition-all group-hover:translate-x-0.5 group-hover:text-accent"
                   >
                     {item.external ? "↗" : "→"}
                   </span>
