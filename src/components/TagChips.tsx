@@ -1,0 +1,27 @@
+// Small read-only tag chips for displaying project categories.
+import type { Tag } from "@/lib/sanity";
+
+interface TagChipsProps {
+  tags?: Tag[] | null;
+  className?: string;
+}
+
+export function TagChips({ tags, className = "" }: TagChipsProps) {
+  if (!tags || tags.length === 0) return null;
+
+  return (
+    <ul
+      aria-label="Tags"
+      className={`flex flex-wrap gap-1.5 ${className}`}
+    >
+      {tags.map((tag) => (
+        <li
+          key={tag._id}
+          className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-medium text-muted"
+        >
+          {tag.title}
+        </li>
+      ))}
+    </ul>
+  );
+}
