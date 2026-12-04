@@ -7,14 +7,17 @@ interface TagChipsProps {
 }
 
 export function TagChips({ tags, className = "" }: TagChipsProps) {
-  if (!tags || tags.length === 0) return null;
+  const validTags = (tags ?? []).filter((tag): tag is Tag =>
+    Boolean(tag?._id && tag?.title)
+  );
+  if (validTags.length === 0) return null;
 
   return (
     <ul
       aria-label="Tags"
       className={`flex flex-wrap gap-1.5 ${className}`}
     >
-      {tags.map((tag) => (
+      {validTags.map((tag) => (
         <li
           key={tag._id}
           className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-medium text-muted"

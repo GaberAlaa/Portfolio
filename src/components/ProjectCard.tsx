@@ -10,10 +10,11 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const title = project.title?.trim() || "Untitled project";
   const formattedDate = formatDate(project.date);
   const hasThumbnail = Boolean(project.thumbnail?.asset);
   const lqip = project.thumbnail?.asset?.metadata?.lqip;
-  const alt = project.thumbnail?.alt?.trim() || project.title;
+  const alt = project.thumbnail?.alt?.trim() || title;
 
   return (
     <Link
@@ -45,7 +46,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="text-lg font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent">
-            {project.title}
+            {title}
           </h3>
           {formattedDate ? (
             <time
